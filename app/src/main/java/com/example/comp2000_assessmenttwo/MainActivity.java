@@ -1,6 +1,9 @@
 package com.example.comp2000_assessmenttwo;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,5 +23,25 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        Button employeeLoginButton = (Button) findViewById(R.id.employeeLoginButton);
+
+        employeeLoginButton.setOnClickListener(x -> OnEmployeeLoginButtonClick());
+
+        Button managerLoginButton = (Button) findViewById(R.id.managerLoginButton);
+
+        managerLoginButton.setOnClickListener(x -> OnManagerLoginButtonClick());
+    }
+
+    private void OnEmployeeLoginButtonClick()
+    {
+        Intent intent = new Intent(this, ActivityEmployeeLogin.class);
+
+        startActivity(intent);
+    }
+
+    private void OnManagerLoginButtonClick()
+    {
+        Log.e("ManagerLoginButton", "Manager logins are not yet implemented!");
     }
 }

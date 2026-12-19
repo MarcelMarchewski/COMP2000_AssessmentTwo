@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".EmployeeManageBooking">
+
+    <ImageView
+        android:id="@+id/topBar"
+
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+
+        android:scaleType="fitXY"
+
+        android:contentDescription="Background scaler"
+
+        app:srcCompat="@drawable/main_background_scaler_bar"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+
+        android:scaleType="fitXY"
+
+        android:contentDescription="Corner slot"
+
+        app:srcCompat="@drawable/secondary_corner_img"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+
+        android:scaleType="fitXY"
+        android:scaleX="-1"
+
+        android:contentDescription="Corner slot"
+
+        app:srcCompat="@drawable/primary_corner_img"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+    <Button
+        android:id="@+id/backButton"
+
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+
+        android:fontFamily="sans-serif-light"
+        android:letterSpacing="0.25"
+
+        android:layout_marginTop="7dp"
+        android:layout_marginStart="7dp"
+
+        android:background="@drawable/main_back_button_img"
+
+        app:backgroundTint="@color/white"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+
+        android:layout_marginTop="20dp"
+
+        android:fontFamily="sans-serif-light"
+        android:letterSpacing="0.5"
+
+        android:text="Manage Booking"
+        android:textSize="16sp"
+        android:textColor="@color/white"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+
+        android:background="?android:textColorPrimaryInverse"
+
+        app:layout_constraintTop_toBottomOf="@id/topBar"
+        app:layout_constraintBottom_toTopOf="@id/navigationBar"
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+
+            android:gravity="center|top"
+
+            android:orientation="vertical"
+            >
+
+            <TextView
+                android:id="@+id/roomName"
+
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+
+                android:fontFamily="sans-serif-light"
+                android:letterSpacing="0.5"
+
+                android:layout_marginTop="24dp"
+
+                android:text="[RoomName]"
+                android:textSize="24sp"
+                android:textColor="?android:textColorPrimary"
+                />
+
+            <TextView
+                android:id="@+id/bookingDateTime"
+
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+
+                android:fontFamily="sans-serif-light"
+                android:letterSpacing="0.4"
+
+                android:layout_marginTop="24dp"
+
+                android:text="[Date]\n[Time]"
+                android:textSize="20sp"
+                android:textColor="?android:textColorPrimary"
+                android:textAlignment="center"
+                />
+
+            <TextView
+                android:id="@+id/bookingDescription"
+
+                android:layout_width="256dp"
+                android:layout_height="200dp"
+
+                android:fontFamily="sans-serif-light"
+                android:letterSpacing="0.1"
+
+                android:layout_marginTop="24dp"
+
+                android:background="@color/bookingOrangePale"
+
+                android:text="[Description]"
+                android:textSize="16sp"
+                android:textColor="@color/white"
+                />
+
+            <TextView
+                android:id="@+id/bookingStatus"
+
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+
+                android:fontFamily="sans-serif-light"
+                android:letterSpacing="0.25"
+
+                android:layout_marginTop="12dp"
+
+                android:text="[Status]"
+                android:textSize="20sp"
+                android:textColor="?android:textColorPrimary"
+                />
+
+            <Button
+                android:id="@+id/cancelButton"
+
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+
+                android:layout_marginTop="24px"
+
+                android:fontFamily="sans-serif-light"
+                android:letterSpacing="0.2"
+
+                android:text="Cancel Booking"
+                android:textColor="@color/red"
+
+                app:backgroundTint="@color/bookingGrey"
+                />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <include
+        android:id="@+id/navigationBar"
+        layout="@layout/navigation_bar"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
