@@ -17,6 +17,7 @@ import org.json.JSONObject;
 
 import java.lang.reflect.Type;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 public class EmployeeService
@@ -70,6 +71,41 @@ public class EmployeeService
         }
 
         APIManager.RQueue.add(GetEmployeeByIDRequest(id, successCallback, errorCallback));
+    }
+
+    public static void GetEmployeeByEmail(Context ctx, String email, Consumer<EmployeeEntity> successCallback, Consumer<VolleyError> errorCallback)
+    {
+        if (successCallback == null)
+        {
+            successCallback = EmployeeService::OutputEmployeeInfo;
+        }
+
+        if (errorCallback == null)
+        {
+            errorCallback = error ->
+            {
+                Log.e("EmployeeServiceError", "Error while retrieving employee by email: " + error.getMessage());
+            };
+        }
+
+        final Consumer<EmployeeEntity> finalSuccessCallback = successCallback;
+
+        Consumer<List<EmployeeEntity>> getAllSuccess = employees ->
+        {
+            for (EmployeeEntity employee : employees)
+            {
+                if (Objects.equals(employee.GetEmail(), email))
+                {
+                    finalSuccessCallback.accept(employee);
+
+                    return;
+                }
+            }
+
+            finalSuccessCallback.accept(null);
+        };
+
+        GetAllEmployees(ctx, getAllSuccess, errorCallback);
     }
 
     // POST methods

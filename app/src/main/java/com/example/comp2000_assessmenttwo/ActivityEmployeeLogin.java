@@ -17,6 +17,9 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
 
     private boolean isPasswordVisible = false;
 
+    private EditText emailInput;
+    private EditText passwordInput;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,13 +37,13 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
 
         Button submitButton = (Button) findViewById(R.id.submitButton);
 
-        submitButton.setOnClickListener(x -> OnSubmitButtonClick());
+        submitButton.setOnClickListener(x -> OnSubmitButtonClick(emailInput));
 
         Button showPasswordButton = (Button) findViewById(R.id.showPasswordButton);
 
-        EditText passwordInput = (EditText) findViewById(R.id.passwordInput);
+        passwordInput = (EditText) findViewById(R.id.passwordInput);
 
-        showPasswordButton.setOnClickListener(x -> OnShowPasswordClick(showPasswordButton, passwordInput));
+        showPasswordButton.setOnClickListener(x -> OnShowPasswordClick(showPasswordButton));
 
         Button forgotPasswordButton = (Button) findViewById(R.id.forgotPasswordButton);
 
@@ -50,7 +53,7 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
         {
             isPasswordVisible = savedInstanceState.getBoolean("passwordVisible", false);
 
-            if (isPasswordVisible) { SetPasswordVisibility(showPasswordButton, passwordInput, true); }
+            if (isPasswordVisible) { SetPasswordVisibility(showPasswordButton, true); }
         }
     }
 
@@ -67,23 +70,29 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
         finish();
     }
 
-    private void OnSubmitButtonClick()
+    private void OnSubmitButtonClick(EditText emailInput)
     {
+        // todo - check with employee service if this input is valid
+
+        EmployeeService.GetEmployeeByEmail(this, "Annie41@yahoo.com", null, null);
+
+        /*
         Intent intent = new Intent(this, EmployeeView.class);
 
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
 
         startActivity(intent);
+         */
     }
 
-    private void OnShowPasswordClick(Button showPasswordButton, EditText passwordInput)
+    private void OnShowPasswordClick(Button showPasswordButton)
     {
         isPasswordVisible = !isPasswordVisible;
 
-        SetPasswordVisibility(showPasswordButton, passwordInput, isPasswordVisible);
+        SetPasswordVisibility(showPasswordButton, isPasswordVisible);
     }
 
-    private void SetPasswordVisibility(Button showPasswordButton, EditText passwordInput, boolean state)
+    private void SetPasswordVisibility(Button showPasswordButton, boolean state)
     {
         Typeface original = passwordInput.getTypeface();
         int cursorPos = passwordInput.getSelectionStart();
