@@ -1,7 +1,9 @@
 package com.example.comp2000_assessmenttwo;
 
+import android.content.Context;
 import android.security.keystore.KeyProperties;
 import android.util.Log;
+import android.widget.Toast;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -23,6 +25,7 @@ public class AuthenticationService
         return hex.toString();
     }
 
+    // Converts given password to its hash equivalent
     public static String GetHashedPassword(String password)
     {
         if (password == null) { return null; }
@@ -42,5 +45,25 @@ public class AuthenticationService
 
             return null;
         }
+    }
+
+    public static Toast FailAuthToast(Context ctx)
+    {
+        return Toast.makeText(ctx, "Username or password was incorrect", Toast.LENGTH_SHORT);
+    }
+
+    public static Toast PasswordInvalidToast(Context ctx)
+    {
+        return Toast.makeText(ctx, "Password cannot be empty", Toast.LENGTH_SHORT);
+    }
+
+    public static Toast UsernameInvalidToast(Context ctx)
+    {
+        return Toast.makeText(ctx, "Username cannot be empty", Toast.LENGTH_SHORT);
+    }
+
+    public static Toast UsernameNotExistToast(Context ctx)
+    {
+        return Toast.makeText(ctx, "User with the given username does not exist", Toast.LENGTH_SHORT);
     }
 }

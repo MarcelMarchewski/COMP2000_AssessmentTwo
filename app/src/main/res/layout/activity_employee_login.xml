@@ -115,7 +115,7 @@
         >
 
         <LinearLayout
-            android:id="@+id/emailFieldLayout"
+            android:id="@+id/usernameFieldLayout"
 
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -7,12 +7,16 @@ import android.text.InputType;
 import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.android.volley.VolleyError;
 
 public class ActivityEmployeeLogin extends AppCompatActivity {
 
@@ -22,7 +26,8 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
     private EditText passwordInput;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState)
+    {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_employee_login);
@@ -75,17 +80,21 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
 
     private void OnSubmitButtonClick()
     {
-        // todo - check with employee service if this input is valid
+        if (String.valueOf(usernameInput.getText()).isEmpty())
+        {
+            AuthenticationService.UsernameInvalidToast(this).show();
 
-        UserService.GetUserByUsername(this, String.valueOf(usernameInput.getText()), this::OnMatchingUserFound, null);
+            return;
+        }
 
-        /*
-        Intent intent = new Intent(this, EmployeeView.class);
+        if (String.valueOf(passwordInput.getText()).isEmpty())
+        {
+            AuthenticationService.PasswordInvalidToast(this).show();
 
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            return;
+        }
 
-        startActivity(intent);
-         */
+        UserService.GetUserByUsername(this, String.valueOf(usernameInput.getText()), this::OnMatchingUserFound, this::OnMatchingUserNotFound);
     }
 
     private void OnShowPasswordClick(Button showPasswordButton)
@@ -102,14 +111,14 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
 
         if (state)
         {
-            showPasswordButton.setBackground(getDrawable(R.drawable.hide_password_icon_img));
+            showPasswordButton.setBackground(AppCompatResources.getDrawable(this, R.drawable.hide_password_icon_img));
 
             passwordInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
         }
 
         else
         {
-            showPasswordButton.setBackground(getDrawable(R.drawable.show_password_icon_img));
+            showPasswordButton.setBackground(AppCompatResources.getDrawable(this, R.drawable.show_password_icon_img));
 
             passwordInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         }
@@ -127,6 +136,11 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
 
     private void CreateUser()
     {
+        if (String.valueOf(usernameInput.getText()).isEmpty())
+        {
+            return;
+        }
+
         UserEntity user = new UserEntity(String.valueOf(usernameInput.getText()), AuthenticationService.GetHashedPassword(String.valueOf(passwordInput.getText())), "Test", "User", "test.user@gmail.com", "01189998819991197253", "employee");
 
         UserService.AddUser(this, user, null, null);
@@ -138,12 +152,33 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
 
         if (AuthenticationService.GetHashedPassword(String.valueOf(passwordInput.getText())).equals(user.GetPassword()))
         {
-            // good login
+            Intent intent = new Intent(this, EmployeeView.class);
+
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+            startActivity(intent);
         }
 
         else
         {
-            // bad login
+            AuthenticationService.FailAuthToast(this).show();
         }
+    }
+
+    private void OnMatchingUserNotFound(VolleyError e)
+    {
+        if (e.networkResponse.statusCode == 422 || e.networkResponse.statusCode == 404)
+        {
+            AuthenticationService.UsernameNotExistToast(this).show();
+
+            return;
+        }
+
+        else
+        {
+            AuthenticationService.FailAuthToast(this).show();
+        }
+
+        Log.e("UserServiceError", "Error while retrieving User by username: " + e.getMessage());
     }
 }
