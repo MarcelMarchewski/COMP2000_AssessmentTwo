@@ -1,43 +1,51 @@
 package com.example.comp2000_assessmenttwo;
 
-// Parent class for roles held by a given user
+// Represents the user's serverside account locally
 public class UserEntity
 {
-    public static String Endpoint;
-
-    // Unique identifier for user
-    private int id;
-
     // User data
-    private String firstName;
-    private String lastName;
-
+    private String _id;
+    private String username;
+    private String password;
+    private String firstname;
+    private String lastname;
     private String email;
+    private String contact;
+    private String usertype;
 
-    public UserEntity(int ID, String FirstName, String LastName, String Email)
+    public UserEntity() {  }
+
+    public UserEntity(String Username, String Password, String FirstName, String LastName, String Email, String Contact, String Usertype)
     {
-        id = ID;
+        username = Username;
+        password = Password;
 
-        firstName = FirstName;
-        lastName = LastName;
+        firstname = FirstName;
+        lastname = LastName;
 
         email = Email;
+
+        contact = Contact;
+        usertype = Usertype;
     }
 
     // Getters
-    public int GetID()
+
+    public String GetUsername()
     {
-        return this.id;
+        return this.username;
     }
 
-    public String GetFirstName()
+    public String GetPassword()
     {
-        return this.firstName;
+        return this.password;
     }
+
+    public String GetFirstName() { return this.firstname; }
 
     public String GetLastName()
     {
-        return this.lastName;
+        return this.lastname;
     }
 
     public String GetEmail()
@@ -45,25 +53,39 @@ public class UserEntity
         return this.email;
     }
 
+    public String GetContact()
+    {
+        return this.contact;
+    }
+
+    public String GetUsertype()
+    {
+        return this.usertype;
+    }
+
     // Setters
 
-    public void SetID(int id)
-    {
-        this.id = id;
-    }
+    public void SetUsername(String username) { this.username = username; }
+
+    public void SetPassword(String password) { this.password = password; }
 
     public void SetFirstName(String firstName)
     {
-        this.firstName = firstName;
+        this.firstname = firstName;
     }
 
     public void SetLastName(String lastName)
     {
-        this.lastName = lastName;
+        this.lastname = lastName;
     }
 
     public void SetEmail(String email)
     {
         this.email = email;
     }
+
+    public void SetContact(String contact) { this.contact = contact; }
+
+    // Private to prevent hooking methods from giving users elevated permissions
+    private void SetUsertype(String usertype) { this.usertype = usertype; }
 }

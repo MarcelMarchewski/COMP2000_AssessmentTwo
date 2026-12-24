@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.InputType;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 
@@ -17,7 +18,7 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
 
     private boolean isPasswordVisible = false;
 
-    private EditText emailInput;
+    private EditText usernameInput;
     private EditText passwordInput;
 
     @Override
@@ -37,9 +38,11 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
 
         Button submitButton = (Button) findViewById(R.id.submitButton);
 
-        submitButton.setOnClickListener(x -> OnSubmitButtonClick(emailInput));
+        submitButton.setOnClickListener(x -> OnSubmitButtonClick());
 
         Button showPasswordButton = (Button) findViewById(R.id.showPasswordButton);
+
+        usernameInput = (EditText) findViewById(R.id.usernameInput);
 
         passwordInput = (EditText) findViewById(R.id.passwordInput);
 
@@ -70,11 +73,11 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
         finish();
     }
 
-    private void OnSubmitButtonClick(EditText emailInput)
+    private void OnSubmitButtonClick()
     {
         // todo - check with employee service if this input is valid
 
-        EmployeeService.GetEmployeeByEmail(this, "Annie41@yahoo.com", null, null);
+        UserService.GetUserByUsername(this, String.valueOf(usernameInput.getText()), this::OnMatchingUserFound, null);
 
         /*
         Intent intent = new Intent(this, EmployeeView.class);
@@ -120,5 +123,27 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
         Intent intent = new Intent(this, ForgotPassword.class);
 
         startActivity(intent);
+    }
+
+    private void CreateUser()
+    {
+        UserEntity user = new UserEntity(String.valueOf(usernameInput.getText()), AuthenticationService.GetHashedPassword(String.valueOf(passwordInput.getText())), "Test", "User", "test.user@gmail.com", "01189998819991197253", "employee");
+
+        UserService.AddUser(this, user, null, null);
+    }
+
+    private void OnMatchingUserFound(UserEntity user)
+    {
+        if (user == null) { return; }
+
+        if (AuthenticationService.GetHashedPassword(String.valueOf(passwordInput.getText())).equals(user.GetPassword()))
+        {
+            // good login
+        }
+
+        else
+        {
+            // bad login
+        }
     }
 }

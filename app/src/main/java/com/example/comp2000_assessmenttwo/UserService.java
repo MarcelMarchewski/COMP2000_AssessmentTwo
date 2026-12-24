@@ -20,10 +20,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
-public class EmployeeService
+public class UserService
 {
     // GET methods
-    public static void GetAllEmployees(Context ctx, Consumer<List<EmployeeEntity>> successCallback, Consumer<VolleyError> errorCallback)
+    public static void GetAllUsers(Context ctx, Consumer<List<UserEntity>> successCallback, Consumer<VolleyError> errorCallback)
     {
         APIManager.InitialiseRequestQueue(ctx);
 
@@ -31,11 +31,11 @@ public class EmployeeService
 
         if (successCallback == null)
         {
-            successCallback = employees ->
+            successCallback = Users ->
             {
-                for (EmployeeEntity employee : employees)
+                for (UserEntity User : Users)
                 {
-                    OutputEmployeeInfo(employee);
+                    OutputUserInfo(User);
                 }
             };
         }
@@ -44,14 +44,14 @@ public class EmployeeService
         {
             errorCallback = error ->
             {
-                Log.e("EmployeeServiceError", "Error while retrieving all employees: " + error.getMessage());
+                Log.e("UserServiceError", "Error while retrieving all Users: " + error.getMessage());
             };
         }
 
-        APIManager.RQueue.add(GetAllEmployeesRequest(successCallback, errorCallback));
+        APIManager.RQueue.add(GetAllUsersRequest(successCallback, errorCallback));
     }
 
-    public static void GetEmployeeByID(Context ctx, int id, Consumer<EmployeeEntity> successCallback, Consumer<VolleyError> errorCallback)
+    public static void GetUserByUsername(Context ctx, String username, Consumer<UserEntity> successCallback, Consumer<VolleyError> errorCallback)
     {
         APIManager.InitialiseRequestQueue(ctx);
 
@@ -59,44 +59,44 @@ public class EmployeeService
 
         if (successCallback == null)
         {
-            successCallback = EmployeeService::OutputEmployeeInfo;
+            successCallback = UserService::OutputUserInfo;
         }
 
         if (errorCallback == null)
         {
             errorCallback = error ->
             {
-                Log.e("EmployeeServiceError", "Error while retrieving employee by ID: " + error.getMessage());
+                Log.e("UserServiceError", "Error while retrieving User by username: " + error.getMessage());
             };
         }
 
-        APIManager.RQueue.add(GetEmployeeByIDRequest(id, successCallback, errorCallback));
+        APIManager.RQueue.add(GetUserByUsernameRequest(username, successCallback, errorCallback));
     }
 
-    public static void GetEmployeeByEmail(Context ctx, String email, Consumer<EmployeeEntity> successCallback, Consumer<VolleyError> errorCallback)
+    public static void GetUserByEmail(Context ctx, String email, Consumer<UserEntity> successCallback, Consumer<VolleyError> errorCallback)
     {
         if (successCallback == null)
         {
-            successCallback = EmployeeService::OutputEmployeeInfo;
+            successCallback = UserService::OutputUserInfo;
         }
 
         if (errorCallback == null)
         {
             errorCallback = error ->
             {
-                Log.e("EmployeeServiceError", "Error while retrieving employee by email: " + error.getMessage());
+                Log.e("UserServiceError", "Error while retrieving User by email: " + error.getMessage());
             };
         }
 
-        final Consumer<EmployeeEntity> finalSuccessCallback = successCallback;
+        final Consumer<UserEntity> finalSuccessCallback = successCallback;
 
-        Consumer<List<EmployeeEntity>> getAllSuccess = employees ->
+        Consumer<List<UserEntity>> getAllSuccess = Users ->
         {
-            for (EmployeeEntity employee : employees)
+            for (UserEntity User : Users)
             {
-                if (Objects.equals(employee.GetEmail(), email))
+                if (Objects.equals(User.GetEmail(), email))
                 {
-                    finalSuccessCallback.accept(employee);
+                    finalSuccessCallback.accept(User);
 
                     return;
                 }
@@ -105,11 +105,11 @@ public class EmployeeService
             finalSuccessCallback.accept(null);
         };
 
-        GetAllEmployees(ctx, getAllSuccess, errorCallback);
+        GetAllUsers(ctx, getAllSuccess, errorCallback);
     }
 
     // POST methods
-    public static void AddEmployee(Context ctx, EmployeeEntity employee, Consumer<String> successCallback, Consumer<VolleyError> errorCallback)
+    public static void AddUser(Context ctx, UserEntity User, Consumer<String> successCallback, Consumer<VolleyError> errorCallback)
     {
         APIManager.InitialiseRequestQueue(ctx);
 
@@ -121,12 +121,12 @@ public class EmployeeService
             {
                 if (message == null || message.isEmpty())
                 {
-                    Log.d("EmployeeServiceInfo", "Successfully added new employee with ID " + employee.GetID());
+                    Log.d("UserServiceInfo", "Successfully added new User with username: " + User.GetUsername());
                 }
 
                 else
                 {
-                    Log.d("EmployeeServiceInfo", message);
+                    Log.d("UserServiceInfo", message);
                 }
             };
         }
@@ -135,15 +135,15 @@ public class EmployeeService
         {
             errorCallback = error ->
             {
-                Log.e("EmployeeServiceError", "Error while attempting to add new employee: " + error.getMessage());
+                Log.e("UserServiceError", "Error while attempting to add new User: " + error.getMessage());
             };
         }
 
-        APIManager.RQueue.add(AddEmployeeRequest(employee, successCallback, errorCallback));
+        APIManager.RQueue.add(AddUserRequest(User, successCallback, errorCallback));
     }
 
     // PUT methods
-    public static void UpdateEmployee(Context ctx, int id, EmployeeEntity employee, Consumer<String> successCallback, Consumer<VolleyError> errorCallback)
+    public static void UpdateUser(Context ctx, String username, UserEntity User, Consumer<String> successCallback, Consumer<VolleyError> errorCallback)
     {
         APIManager.InitialiseRequestQueue(ctx);
 
@@ -155,12 +155,12 @@ public class EmployeeService
             {
                 if (message == null || message.isEmpty())
                 {
-                    Log.d("EmployeeServiceInfo", "Successfully updated employee with ID " + id);
+                    Log.d("UserServiceInfo", "Successfully updated User with username " + username);
                 }
 
                 else
                 {
-                    Log.d("EmployeeServiceInfo", message);
+                    Log.d("UserServiceInfo", message);
                 }
             };
         }
@@ -169,15 +169,15 @@ public class EmployeeService
         {
             errorCallback = error ->
             {
-                Log.e("EmployeeServiceError", "Error while attempting to update employee with id " + id + ": " + error.getMessage());
+                Log.e("UserServiceError", "Error while attempting to update User with username " + username + ": " + error.getMessage());
             };
         }
 
-        APIManager.RQueue.add(UpdateEmployeeRequest(id, employee, successCallback, errorCallback));
+        APIManager.RQueue.add(UpdateUserRequest(username, User, successCallback, errorCallback));
     }
 
     // DELETE methods
-    public static void DeleteEmployee(Context ctx, int id, Consumer<String> successCallback, Consumer<VolleyError> errorCallback)
+    public static void DeleteUser(Context ctx, String username, Consumer<String> successCallback, Consumer<VolleyError> errorCallback)
     {
         APIManager.InitialiseRequestQueue(ctx);
 
@@ -189,12 +189,12 @@ public class EmployeeService
             {
                 if (message == null || message.isEmpty())
                 {
-                    Log.d("EmployeeServiceInfo", "Successfully deleted employee with ID " + id);
+                    Log.d("UserServiceInfo", "Successfully deleted User with username " + username);
                 }
 
                 else
                 {
-                    Log.d("EmployeeServiceInfo", message);
+                    Log.d("UserServiceInfo", message);
                 }
             };
         }
@@ -203,28 +203,38 @@ public class EmployeeService
         {
             errorCallback = error ->
             {
-                Log.e("EmployeeServiceError", "Error while attempting to delete employee with id " + id + ": " + error.getMessage());
+                Log.e("UserServiceError", "Error while attempting to delete User with username " + username + ": " + error.getMessage());
             };
         }
 
-        APIManager.RQueue.add(DeleteEmployeeRequest(id, successCallback, errorCallback));
+        APIManager.RQueue.add(DeleteUserRequest(username, successCallback, errorCallback));
     }
 
     // GET requests
-    private static JsonArrayRequest GetAllEmployeesRequest(Consumer<List<EmployeeEntity>> successCallback, Consumer<VolleyError> errorCallback)
+    private static JsonObjectRequest GetAllUsersRequest(Consumer<List<UserEntity>> successCallback, Consumer<VolleyError> errorCallback)
     {
-        String url = APIManager.URL + EmployeeEntity.Endpoint;
+        String url = APIManager.URL + "read_all_users/" + APIManager.StudentID;
 
-        Response.Listener<JSONArray> successResponse = new Response.Listener<JSONArray>()
+        Response.Listener<JSONObject> successResponse = new Response.Listener<JSONObject>()
         {
             @Override
-            public void onResponse(JSONArray response)
+            public void onResponse(JSONObject response)
             {
-                Type responseType = new TypeToken<List<EmployeeEntity>>() {}.getType();
+                try
+                {
+                    JSONArray usersArray = response.getJSONArray("users");
 
-                List<EmployeeEntity> employees = APIManager.GSON.fromJson(response.toString(), responseType);
+                    Type responseType = new TypeToken<List<UserEntity>>(){}.getType();
 
-                successCallback.accept(employees);
+                    List<UserEntity> users = APIManager.GSON.fromJson(usersArray.toString(), responseType);
+
+                    successCallback.accept(users);
+                }
+
+                catch (JSONException e)
+                {
+                    Log.e("UserServiceError", "Failed to parse users array: " + e.getMessage());
+                }
             }
         };
 
@@ -237,21 +247,30 @@ public class EmployeeService
             }
         };
 
-        return new JsonArrayRequest(Request.Method.GET, url, null, successResponse, errorResponse);
+        return new JsonObjectRequest(Request.Method.GET, url, null, successResponse, errorResponse);
     }
 
-    private static JsonObjectRequest GetEmployeeByIDRequest(int id, Consumer<EmployeeEntity> successCallback, Consumer<VolleyError> errorCallback)
+    private static JsonObjectRequest GetUserByUsernameRequest(String username, Consumer<UserEntity> successCallback, Consumer<VolleyError> errorCallback)
     {
-        String url = APIManager.URL + EmployeeEntity.Endpoint + "/" + id;
+        String url = APIManager.URL + "read_user/" + APIManager.StudentID + "/" + username;
 
         Response.Listener<JSONObject> successResponse = new Response.Listener<JSONObject>()
         {
             @Override
             public void onResponse(JSONObject response)
             {
-                EmployeeEntity employee = APIManager.GSON.fromJson(response.toString(), EmployeeEntity.class);
+                JSONObject UserObject = response.optJSONObject("user");
 
-                successCallback.accept(employee);
+                if (UserObject == null)
+                {
+                    Log.e("UserServiceError", "Response from API for GetUserByUsername was invalid.");
+
+                    return;
+                }
+
+                UserEntity User = APIManager.GSON.fromJson(UserObject.toString(), UserEntity.class);
+
+                successCallback.accept(User);
             }
         };
 
@@ -268,13 +287,13 @@ public class EmployeeService
     }
 
     // POST Requests
-    private static JsonObjectRequest AddEmployeeRequest(EmployeeEntity employee, Consumer<String> successCallback, Consumer<VolleyError> errorCallback)
+    private static JsonObjectRequest AddUserRequest(UserEntity User, Consumer<String> successCallback, Consumer<VolleyError> errorCallback)
     {
-        String url = APIManager.URL + EmployeeEntity.Endpoint;
+        String url = APIManager.URL + "create_user/" + APIManager.StudentID;
 
         try
         {
-            JSONObject jsonRequest = new JSONObject(APIManager.GSON.toJson(employee));
+            JSONObject jsonRequest = new JSONObject(APIManager.GSON.toJson(User));
 
             Response.Listener<JSONObject> successResponse = new Response.Listener<JSONObject>()
             {
@@ -299,20 +318,20 @@ public class EmployeeService
 
         catch (JSONException e)
         {
-            Log.e("EmployeeServiceError", "Invalid JSON format: " + e.getMessage());
+            Log.e("UserServiceError", "Invalid JSON format: " + e.getMessage());
 
             return null;
         }
     }
 
     // PUT requests
-    private static JsonObjectRequest UpdateEmployeeRequest(int id, EmployeeEntity employee, Consumer<String> successCallback, Consumer<VolleyError> errorCallback)
+    private static JsonObjectRequest UpdateUserRequest(String username, UserEntity User, Consumer<String> successCallback, Consumer<VolleyError> errorCallback)
     {
-        String url = APIManager.URL + EmployeeEntity.Endpoint + "/" + id;
+        String url = APIManager.URL + "update_user/" + APIManager.StudentID + "/" + username;
 
         try
         {
-            JSONObject jsonRequest = new JSONObject(APIManager.GSON.toJson(employee));
+            JSONObject jsonRequest = new JSONObject(APIManager.GSON.toJson(User));
 
             Response.Listener<JSONObject> successResponse = new Response.Listener<JSONObject>()
             {
@@ -337,16 +356,16 @@ public class EmployeeService
 
         catch (JSONException e)
         {
-            Log.e("EmployeeServiceError", "Invalid JSON format: " + e.getMessage());
+            Log.e("UserServiceError", "Invalid JSON format: " + e.getMessage());
 
             return null;
         }
     }
 
     // DELETE requests
-    private static StringRequest DeleteEmployeeRequest(int id, Consumer<String> successCallback, Consumer<VolleyError> errorCallback)
+    private static StringRequest DeleteUserRequest(String username, Consumer<String> successCallback, Consumer<VolleyError> errorCallback)
     {
-        String url = APIManager.URL + EmployeeEntity.Endpoint + "/" + id;
+        String url = APIManager.URL + "delete_user/" + APIManager.StudentID + "/" + username;
 
         Response.Listener<String> successResponse = new Response.Listener<String>()
         {
@@ -370,18 +389,16 @@ public class EmployeeService
     }
 
     // Helper methods
-    private static void OutputEmployeeInfo(EmployeeEntity employee)
+    private static void OutputUserInfo(UserEntity User)
     {
         String output =
-                "Employee ID: "
-                + employee.GetID()
-                + ", Employee Name: "
-                + employee.GetFirstName()
-                + " "
-                + employee.GetLastName()
-                + ", Employee Email: "
-                + employee.GetEmail();
+                        "User Name: "
+                        + User.GetFirstName()
+                        + " "
+                        + User.GetLastName()
+                        + ", User Email: "
+                        + User.GetEmail();
 
-        Log.d("EmployeeServiceInfo", output);
+        Log.d("UserServiceInfo", output);
     }
 }
