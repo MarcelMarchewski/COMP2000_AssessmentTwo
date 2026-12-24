@@ -150,6 +150,13 @@ public class ActivityEmployeeLogin extends AppCompatActivity {
     {
         if (user == null) { return; }
 
+        if (user.GetUsertype().equals("manager") || user.GetUsertype().equals("admin"))
+        {
+            AuthenticationService.UseManagerLoginToast(this).show();
+
+            return;
+        }
+
         if (AuthenticationService.GetHashedPassword(String.valueOf(passwordInput.getText())).equals(user.GetPassword()))
         {
             Intent intent = new Intent(this, EmployeeView.class);

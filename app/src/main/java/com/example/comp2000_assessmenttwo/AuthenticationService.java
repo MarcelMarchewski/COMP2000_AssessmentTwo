@@ -66,4 +66,14 @@ public class AuthenticationService
     {
         return Toast.makeText(ctx, "User with the given username does not exist", Toast.LENGTH_SHORT);
     }
+
+    public static Toast UseEmployeeLoginToast(Context ctx)
+    {
+        return Toast.makeText(ctx, "Please use the employee login page instead", Toast.LENGTH_SHORT);
+    }
+
+    public static Toast UseManagerLoginToast(Context ctx)
+    {
+        return Toast.makeText(ctx, "Please use the manager login page instead", Toast.LENGTH_SHORT);
+    }
 }

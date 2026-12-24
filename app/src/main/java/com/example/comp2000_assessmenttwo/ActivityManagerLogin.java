@@ -82,14 +82,14 @@ public class ActivityManagerLogin extends AppCompatActivity {
     {
         if (String.valueOf(usernameInput.getText()).isEmpty())
         {
-            UsernameInvalidToast().show();
+            AuthenticationService.UsernameInvalidToast(this).show();
 
             return;
         }
 
         if (String.valueOf(passwordInput.getText()).isEmpty())
         {
-            PasswordInvalidToast().show();
+            AuthenticationService.PasswordInvalidToast(this).show();
 
             return;
         }
@@ -150,6 +150,13 @@ public class ActivityManagerLogin extends AppCompatActivity {
     {
         if (user == null) { return; }
 
+        if (user.GetUsertype().equals("employee"))
+        {
+            AuthenticationService.UseEmployeeLoginToast(this).show();
+
+            return;
+        }
+
         if (AuthenticationService.GetHashedPassword(String.valueOf(passwordInput.getText())).equals(user.GetPassword()))
         {
             Intent intent = new Intent(this, EmployeeView.class);
@@ -161,7 +168,7 @@ public class ActivityManagerLogin extends AppCompatActivity {
 
         else
         {
-            FailAuthToast().show();
+            AuthenticationService.FailAuthToast(this).show();
         }
     }
 
@@ -169,36 +176,16 @@ public class ActivityManagerLogin extends AppCompatActivity {
     {
         if (e.networkResponse.statusCode == 422 || e.networkResponse.statusCode == 404)
         {
-            UsernameNotExistToast().show();
+            AuthenticationService.UsernameNotExistToast(this).show();
 
             return;
         }
 
         else
         {
-            FailAuthToast().show();
+            AuthenticationService.FailAuthToast(this).show();
         }
 
         Log.e("UserServiceError", "Error while retrieving User by username: " + e.getMessage());
-    }
-
-    private Toast FailAuthToast()
-    {
-        return Toast.makeText(this, "Username or password was incorrect", Toast.LENGTH_SHORT);
-    }
-
-    private Toast PasswordInvalidToast()
-    {
-        return Toast.makeText(this, "Password cannot be empty", Toast.LENGTH_SHORT);
-    }
-
-    private Toast UsernameInvalidToast()
-    {
-        return Toast.makeText(this, "Username cannot be empty", Toast.LENGTH_SHORT);
-    }
-
-    private Toast UsernameNotExistToast()
-    {
-        return Toast.makeText(this, "User with the given username does not exist", Toast.LENGTH_SHORT);
     }
 }
